@@ -165,9 +165,10 @@ docker build -t configserver:latest .
 
 ## License
 
-[Add your license here]
+MIT License
 
 ## Contact
 
-For questions or issues, please contact the development team.
+For questions or support, please open an issue in the repository
+or reach me at: norbertokoth01@gmail.com
 
