@@ -6,12 +6,17 @@
   "deploy": {
     "restartPolicyType": "ON_FAILURE",
     "restartPolicyMaxRetries": 5,
-    "startCommand": "java -jar target/ConfigServer-0.0.1-SNAPSHOT.jar",
+    "startCommand": "java -Dserver.port=${PORT:-8888} -jar target/ConfigServer-0.0.1-SNAPSHOT.jar",
     "healthchecks": {
       "readiness": {
         "path": "/actuator/health",
-        "initialDelaySeconds": 10,
+        "initialDelaySeconds": 30,
         "intervalSeconds": 10
+      },
+      "liveness": {
+        "path": "/actuator/health",
+        "initialDelaySeconds": 60,
+        "intervalSeconds": 30
       }
     }
   },
