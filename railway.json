@@ -1,7 +1,8 @@
 {
   "$schema": "https://railway.app/schema/railway.json",
   "build": {
-    "builder": "HEROKU"
+    "builder": "NIXPACKS",
+    "buildCommand": "mvn clean package -DskipTests"
   },
   "deploy": {
     "restartPolicyType": "ON_FAILURE",
